@@ -20,7 +20,7 @@ declare global {
   }
 }
 
-type AgeRange = '16-17' | '18-24' | '25-34' | '35-44' | '45+' | '';
+type AgeRange = '16-17' | '18-24' | '25-34' | '35-44' | '45-64' | '65+' | '';
 type Level = 'beginner' | 'some-experience' | '';
 type Financial = 'yes' | 'no' | '';
 
@@ -131,7 +131,7 @@ export default function GetStarted() {
                   <h2>I am...</h2>
                   <p className="gs-subtitle">Select your age range.</p>
                   <div className="gs-options gs-options-grid">
-                    {(['16-17', '18-24', '25-34', '35-44', '45+'] as AgeRange[]).map((range) => (
+                    {(['16-17', '18-24', '25-34', '35-44', '45-64', '65+'] as AgeRange[]).map((range) => (
                       <button key={range} type="button" className={`gs-option gs-option-compact${age === range ? ' selected' : ''}`} onClick={() => setAge(range)}>
                         <span className="gs-option-title">{range}</span>
                       </button>
