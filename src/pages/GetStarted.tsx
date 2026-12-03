@@ -23,6 +23,7 @@ declare global {
 type AgeRange = '16-17' | '18-24' | '25-34' | '35-44' | '45-64' | '65+' | '';
 type Level = 'beginner' | 'some-experience' | '';
 type Financial = 'yes' | 'no' | '';
+type StartWhen = 'today' | 'tomorrow' | 'next-week' | '';
 
 export default function GetStarted() {
   useScrollAnimation();
@@ -35,19 +36,22 @@ export default function GetStarted() {
   const [age, setAge] = useState<AgeRange>('');
   const [level, setLevel] = useState<Level>('');
   const [financial, setFinancial] = useState<Financial>('');
+  const [startWhen, setStartWhen] = useState<StartWhen>('');
   const [goals, setGoals] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [calendlyUrl, setCalendlyUrl] = useState('');
 
-  const totalSteps = 5;
+  const totalSteps = 6;
 
   useEffect(() => {
-    if (step !== 5) return;
+    if (step !== 6) return;
 
+    const startWhenLabel = startWhen === 'today' ? 'Today' : startWhen === 'tomorrow' ? 'Tomorrow' : 'Next week';
     const prefillBlock = [
       `Age range: ${age}`,
       `Current level: ${level === 'beginner' ? 'Complete Beginner' : 'Some / Limited Experience'}`,
       `Ready to invest: ${financial === 'yes' ? 'Yes, ready to invest' : 'Not quite yet'}`,
+      `Preferred start: ${startWhenLabel}`,
       `Goals / background: ${goals.trim() || 'not given'}`,
     ].join('\n');
 
@@ -70,7 +74,7 @@ export default function GetStarted() {
     return () => {
       window.removeEventListener('message', handleCalendlyEvent);
     };
-  }, [step, age, level, financial, goals]);
+  }, [step, age, level, financial, startWhen, goals]);
 
   const handleNext = () => {
     setStep(s => s + 1);
@@ -187,6 +191,31 @@ export default function GetStarted() {
 
               {step === 4 && (
                 <div className="gs-step">
+                  <h2>If you could choose, when would you start?</h2>
+                  <p className="gs-subtitle">Pick the option that feels right for you.</p>
+                  <div className="gs-options">
+                    <button type="button" className={`gs-option${startWhen === 'today' ? ' selected' : ''}`} onClick={() => setStartWhen('today')}>
+                      <span className="gs-option-title">Today</span>
+                      <span className="gs-option-desc">I'm ready to get going straight away</span>
+                    </button>
+                    <button type="button" className={`gs-option${startWhen === 'tomorrow' ? ' selected' : ''}`} onClick={() => setStartWhen('tomorrow')}>
+                      <span className="gs-option-title">Tomorrow</span>
+                      <span className="gs-option-desc">Very soon — I just want to get the right fit first</span>
+                    </button>
+                    <button type="button" className={`gs-option${startWhen === 'next-week' ? ' selected' : ''}`} onClick={() => setStartWhen('next-week')}>
+                      <span className="gs-option-title">Next week</span>
+                      <span className="gs-option-desc">I'd like a little time to prepare before I begin</span>
+                    </button>
+                  </div>
+                  <div className="gs-nav">
+                    <button className="btn btn-secondary" onClick={handleBack}>Back</button>
+                    <button className="btn btn-primary btn-lg" onClick={handleNext} disabled={!startWhen}>Continue</button>
+                  </div>
+                </div>
+              )}
+
+              {step === 5 && (
+                <div className="gs-step">
                   <h2>Tell me a bit more</h2>
                   <p className="gs-subtitle">What has made you want to start now? What's been your biggest challenge so far and what are your goals?</p>
                   <textarea
@@ -203,7 +232,7 @@ export default function GetStarted() {
                 </div>
               )}
 
-              {step === 5 && (
+              {step === 6 && (
                 <div className="gs-step">
                   <h2>Book a chat with me</h2>
                   <p className="gs-subtitle">Pick a time that suits you and we'll talk through your options together.</p>
