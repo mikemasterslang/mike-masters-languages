@@ -114,8 +114,24 @@ export default function GetStarted() {
                   <polyline points="22 4 12 14.01 9 11.01"/>
                 </svg>
               </div>
-              <h2>Thank You!</h2>
-              <p>Your submission has been completed. I look forward to having a chat with you — but if you have any questions in the meantime, please feel free to reach out!</p>
+              <h2>You're booked!</h2>
+              <p>Your free call with me is in the diary. Your confirmation email and calendar invite are on their way to your inbox.</p>
+
+              <div className="gs-success-steps">
+                <h3>What happens on the call</h3>
+                <ol>
+                  <li><span className="gs-success-num">1</span><span>We chat about your goals and what's held you back so far.</span></li>
+                  <li><span className="gs-success-num">2</span><span>I show you how my confidence-first method works.</span></li>
+                  <li><span className="gs-success-num">3</span><span>You leave with a clear plan, whether or not you join a course.</span></li>
+                </ol>
+              </div>
+
+              <div className="gs-success-todo">
+                <strong>One thing to do now</strong>
+                <p>Open the confirmation email and add the call to your calendar, so it doesn't slip your mind.</p>
+              </div>
+
+              <p className="gs-success-help">Any questions before we speak? <Link to="/contact">Get in touch</Link>.</p>
             </div>
           ) : (
             <div className="gs-card card fade-in">
