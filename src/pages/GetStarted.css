@@ -269,6 +269,75 @@
   line-height: 1.7;
 }
 
+.gs-success-steps {
+  text-align: left;
+  margin-top: 2rem;
+}
+
+.gs-success-steps h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+
+.gs-success-steps ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.gs-success-steps li {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  color: var(--card-text);
+  line-height: 1.6;
+}
+
+.gs-success-num {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.gs-success-todo {
+  text-align: left;
+  margin-top: 1.75rem;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+.gs-success-todo strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.gs-success .gs-success-todo p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.gs-success .gs-success-help {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.gs-success-help a {
+  color: var(--card-text);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .gs-card {
